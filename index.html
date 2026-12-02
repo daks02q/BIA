@@ -126,8 +126,18 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:1
 .caret{display:inline-block;width:2.5px;height:1.1em;border-radius:2px;background:var(--steel);vertical-align:-.15em;animation:blink 1.06s steps(1) infinite}
 .logo .caret{height:20px;margin-left:-5px}
 @keyframes blink{50%{opacity:0}}
-nav a.l{text-decoration:none;font-size:15px;color:var(--soft);padding:10px 0}
-nav a.l:hover{color:var(--ink)}
+nav{gap:10px 6px}
+nav a.l{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);padding:8px 12px;border-radius:8px;background:rgba(13,27,42,.06);transition:background .3s,color .3s}
+nav a.l:hover,nav a.l:focus-visible{background:var(--ink);color:var(--paper)}
+nav a.l.on{background:var(--ink);color:var(--paper)}
+nav .btn.dark{min-height:38px;padding:0 14px;border-radius:8px;font-size:14px;margin-left:8px;gap:8px}
+nav .btn.dark:hover{background:var(--act)}
+.arw{width:11px;height:11px;flex:none;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+a:hover .arw{transform:translate(2px,-2px)}
+.roll{display:inline-flex;overflow:hidden;line-height:1.2;vertical-align:bottom}
+.roll .ch{display:inline-flex;flex-direction:column;height:1.2em;white-space:pre}
+.roll .ch span{display:block;height:1.2em;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+a:hover .roll .ch span,button:hover .roll .ch span,a:focus-visible .roll .ch span,button:focus-visible .roll .ch span{transform:translateY(-100%)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
@@ -282,10 +292,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <span>BrandInAnswer</span><span class="caret" aria-hidden="true"></span>
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#3e7cb1"/><path d="M24 34V15M15.5 23 24 14.5 32.5 23" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="l" href="#what">What you get</a>
-      <a class="l" href="#auto">Approve and apply</a>
-      <a class="l" href="#shops">For online shops</a>
-      <a class="btn dark" href="#join">Join the waitlist</a>
+      <a class="l" href="#what" data-roll>What you get</a>
+      <a class="l" href="#auto" data-roll>Approve and apply</a>
+      <a class="l" href="#shops" data-roll>For online shops</a>
+      <a class="btn dark" href="#join"><span data-roll>Join the waitlist</span><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </nav>
   </div>
 </header>
@@ -299,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <form class="wl rv d3" id="hero-form" novalidate>
         <label for="hero-email" style="position:absolute;left:-9999px">Work email</label>
         <input type="email" id="hero-email" name="email" placeholder="you@yourbrand.com" autocomplete="email" required>
-        <button class="btn" type="submit">Join the waitlist</button>
+        <button class="btn" type="submit"><span data-roll>Join the waitlist</span></button>
       </form>
       <p class="msg" aria-live="polite"></p>
       <div class="ticks rv d3"><span>Early access for brands in India first</span><span>One email when it's ready</span></div>
@@ -449,7 +459,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
           <form class="wl" id="end-form" novalidate>
             <label for="end-email" style="position:absolute;left:-9999px">Work email</label>
             <input type="email" id="end-email" name="email" placeholder="you@yourbrand.com" autocomplete="email" required>
-            <button class="btn dark" type="submit">Join the waitlist</button>
+            <button class="btn dark" type="submit"><span data-roll>Join the waitlist</span></button>
           </form>
           <p class="msg" aria-live="polite"></p>
         </div>
@@ -466,6 +476,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   const WAITLIST_ENDPOINT = '';
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // rolling letters on nav links and buttons
+  document.querySelectorAll('[data-roll]').forEach(el => {
+    const text = el.textContent;
+    if (el.tagName === 'A') el.setAttribute('aria-label', text);
+    const box = document.createElement('span'); box.className = 'roll'; box.setAttribute('aria-hidden', 'true');
+    [...text].forEach((c, i) => {
+      const ch = document.createElement('span'); ch.className = 'ch';
+      for (let k = 0; k < 2; k++) { const sp = document.createElement('span'); sp.textContent = c; sp.style.transitionDelay = (i * 14) + 'ms'; ch.appendChild(sp); }
+      box.appendChild(ch);
+    });
+    el.textContent = ''; el.appendChild(box);
+    if (el.tagName !== 'A') { const sr = document.createElement('span'); sr.textContent = text; sr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; el.appendChild(sr); }
+  });
+
+  // highlight the nav link for the section in view
+  const links = [...document.querySelectorAll('nav a.l')];
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    const l = links.find(a => a.getAttribute('href') === '#' + e.target.id);
+    if (l) l.classList.toggle('on', e.isIntersecting);
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) secIO.observe(t); });
 
   // sticky nav border
   const nav = $('nav');
