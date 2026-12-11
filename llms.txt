@@ -1,0 +1,27 @@
+# BrandInAnswer
+
+> BrandInAnswer is an AI search visibility platform for brands, also known as answer engine optimization (AEO). It shows how ChatGPT, Gemini, Perplexity and Google AI Overviews talk about a brand, which sources those answers cite, how the brand compares with its competitors, and what to change so it is named more often. BrandInAnswer is not launched yet; early access opens to brands in India first.
+
+Key facts:
+
+- Name: BrandInAnswer (written with a capital I). Website: https://brandinanswer.com
+- Status: coming soon. Brands can join the waitlist on the website.
+- Who it is for: brands, marketing teams and online shops that want to be recommended in AI answers, not only ranked in search results.
+- AI engines covered: ChatGPT, Gemini, Perplexity and Google AI Overviews.
+- Market: India first, then global.
+- Contact: hello@brandinanswer.com
+
+## Product
+
+- [What you get](https://brandinanswer.com/#what): Four features planned for launch. Visibility score (how often each AI engine names the brand for the questions buyers ask, and in what position); citations and sources (which pages, forums and review sites the AI relies on); competitor benchmarks (share of mentions against competing brands, question by question); and content fixes (specific changes to pages and listings, ranked by the questions they are most likely to move).
+- [Approve and apply](https://brandinanswer.com/#auto): Coordinated agents find a gap, draft a change (page copy, FAQ, product details or schema), wait for the brand's approval, publish it to the brand's site, store or listings, and then check whether the AI answers changed. Nothing goes live without the brand's approval.
+- [For online shops](https://brandinanswer.com/#shops): A way to see how AI shopping assistants read product pages, which products they recommend, and where a competitor's listing wins instead. Reports link every finding back to the AI answer it came from.
+
+## Company
+
+- [Join the waitlist](https://brandinanswer.com/#join): Sign up to be told when early access opens.
+- [Home page](https://brandinanswer.com/): Overview of BrandInAnswer.
+
+## Optional
+
+- Examples on the website use made-up brands (Strideon, Kavari, Northpeak) and illustrative figures, not real results.
