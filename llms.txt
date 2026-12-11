@@ -17,6 +17,8 @@ Key facts:
 - [Approve and apply](https://brandinanswer.com/#auto): Coordinated agents find a gap, draft a change (page copy, FAQ, product details or schema), wait for the brand's approval, publish it to the brand's site, store or listings, and then check whether the AI answers changed. Nothing goes live without the brand's approval.
 - [For online shops](https://brandinanswer.com/#shops): A way to see how AI shopping assistants read product pages, which products they recommend, and where a competitor's listing wins instead. Reports link every finding back to the AI answer it came from.
 
+- [Questions and answers](https://brandinanswer.com/#faq): What BrandInAnswer is, which AI engines it tracks, what AEO means, whether it changes a site without approval (it does not), and when early access opens.
+
 ## Company
 
 - [Join the waitlist](https://brandinanswer.com/#join): Sign up to be told when early access opens.
